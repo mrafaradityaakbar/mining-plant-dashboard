@@ -1,5 +1,11 @@
 # Mining Plant Performance Dashboard
 
+[![CI](https://github.com/mrafaradityaakbar/mining-plant-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/mrafaradityaakbar/mining-plant-dashboard/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.12-blue)
+![pandas](https://img.shields.io/badge/pandas-3.1-150458)
+![Power BI](https://img.shields.io/badge/Power%20BI-dashboard-F2C811)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
 A Power BI dashboard for the supervisor of an iron ore flotation plant. It answers three questions about concentrate quality, day by day:
 
 1. **How is quality?** Average % silica in the concentrate per day, against an off-spec limit.
@@ -120,6 +126,10 @@ Problems met while building, with cause and fix. Full log in [docs/kendala.md](d
 - **No live data.** The dashboard reads static CSVs. Refreshing means running the pipeline again.
 - **The limit lives in two places.** `SILICA_OFF_SPEC_LIMIT` in `src/config.py` and the `Silica Limit` DAX measure must be changed together.
 - **Correlation values in chart titles are static.** They come from `notebooks/02_drivers.ipynb` and must be updated by hand if the data changes.
+
+## License
+
+Code under the [MIT License](LICENSE). The dataset is CC0: Public Domain and is not included in this repository.
 
 ## Author
 
