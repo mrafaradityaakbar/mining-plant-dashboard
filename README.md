@@ -88,7 +88,7 @@ notebooks/
 tests/           pytest
 docs/
   decisions.md   every important choice, alternatives and reasons
-  kendala.md     issues found while building, cause, fix and lesson
+  issues-log.md  issues found while building, cause, fix and lesson
   powerbi-guide.md
 powerbi/         .pbix and PDF export
 images/          dashboard screenshots
@@ -105,7 +105,7 @@ All numbers come from the pipeline output (4,097 hours on 172 days).
 
 ## Challenges during the project
 
-Problems met while building, with cause and fix. Full log in [docs/kendala.md](docs/kendala.md), design choices in [docs/decisions.md](docs/decisions.md).
+Problems met while building, with cause and fix. Full log in [docs/issues-log.md](docs/issues-log.md), design choices in [docs/decisions.md](docs/decisions.md).
 
 | Challenge | Cause | How it was handled |
 | --------- | ----- | ------------------ |

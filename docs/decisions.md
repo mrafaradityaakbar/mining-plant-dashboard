@@ -12,7 +12,7 @@ Important choices, the alternatives, and why.
 
 - **Chosen:** `pd.read_csv(..., decimal=',', parse_dates=['date'])`.
 - **Alternatives:** load as text, then `str.replace(',', '.')` and convert each column.
-- **Why:** one argument instead of a conversion loop, and it is faster because pandas parses numbers once. See issue 1 in `kendala.md`.
+- **Why:** one argument instead of a conversion loop, and it is faster because pandas parses numbers once. See issue 1 in `issues-log.md`.
 
 ## 3. Hour is the base grain, the hourly mean is the hourly value
 
