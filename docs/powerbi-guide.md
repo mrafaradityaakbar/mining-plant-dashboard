@@ -147,10 +147,11 @@ The r values in the titles come from the notebook, not from Power BI. Update the
 2. Sort by `Off-spec Hours`, largest first (click the column header).
 3. Limit to 10 days: in the **Filters pane**, open the `date` filter for this visual, Filter type **Top N**, Show items **Top 10**, By value `Off-spec Hours`, then **Apply filter**.
 
-## 7. Save and screenshots
+## 7. Save, export to PDF, screenshots
 
 1. **File > Save as**, choose **Power BI project files (*.pbip)**, and save to `powerbi/MiningPlantDashboard.pbip`.
-2. Take a screenshot of each page with **Win + Shift + S** (canvas area only) and save them as:
+2. **File > Export > Export to PDF**, save as `powerbi/MiningPlantDashboard.pdf`. The README links to this file for readers without Power BI Desktop.
+3. Take a screenshot of each page with **Win + Shift + S** (canvas area only) and save them as:
    - `images/quality_overview.png`
    - `images/drivers.png`
 

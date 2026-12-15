@@ -104,7 +104,7 @@ docs/
   decisions.md   every important choice, alternatives and reasons
   issues-log.md  issues found while building, cause, fix and lesson
   powerbi-guide.md
-powerbi/         Power BI project (.pbip): semantic model in TMDL, report in PBIR
+powerbi/         Power BI project (.pbip): semantic model in TMDL, report in PBIR, plus PDF export
 images/          dashboard screenshots
 ```
 
