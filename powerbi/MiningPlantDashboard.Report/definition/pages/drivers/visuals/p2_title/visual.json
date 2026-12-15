@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "p2_title",
   "position": {
     "x": 24,
@@ -21,9 +21,9 @@
                   {
                     "value": "Drivers: which process variables move with silica?",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontSize": "22pt",
-                      "color": "#1F2A37",
-                      "fontWeight": "bold"
+                      "color": "#1f2a37"
                     }
                   }
                 ]
@@ -34,7 +34,7 @@
                     "value": "Correlations are weak (|r| at most 0.22) and do not prove cause and effect. These are signals to watch, not root causes.",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#5B6573"
+                      "color": "#5b6573"
                     }
                   }
                 ]

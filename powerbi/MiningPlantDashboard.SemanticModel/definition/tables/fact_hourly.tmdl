@@ -61,13 +61,41 @@ table fact_hourly
 		displayFolder: Ranking
 		lineageTag: 67c180c1-a91d-4a82-9bcd-6e4eb8a41822
 
+	/// Daily % silica up to the start of the March data gap (no data 2017-03-16 06:00 to 2017-03-29 11:00). Two series so the line breaks at the gap instead of bridging it.
 	measure 'Avg Silica Before Gap' = IF ( MAX ( dim_date[date] ) <= DATE ( 2017, 3, 16 ), [Avg Silica Concentrate] )
 		formatString: 0.00
+		displayFolder: Quality
 		lineageTag: dfaa74c2-8690-4c26-afa8-fe14d81d9b3b
 
+	/// Daily % silica from the end of the March data gap. Two series so the line breaks at the gap instead of bridging it.
 	measure 'Avg Silica After Gap' = IF ( MIN ( dim_date[date] ) >= DATE ( 2017, 3, 29 ), [Avg Silica Concentrate] )
 		formatString: 0.00
+		displayFolder: Quality
 		lineageTag: 78cad316-b50c-4c02-8e1f-75d447ec9890
+
+	/// Daily starch flow up to the start of the March data gap (no data 2017-03-16 06:00 to 2017-03-29 11:00). Two series so the line breaks at the gap instead of bridging it.
+	measure 'Avg Starch Before Gap' = IF ( MAX ( dim_date[date] ) <= DATE ( 2017, 3, 16 ), [Avg Starch Flow] )
+		formatString: 0
+		displayFolder: Reagents
+		lineageTag: 617e27a1-ace9-43aa-ae40-020abacb8c30
+
+	/// Daily starch flow from the end of the March data gap. Two series so the line breaks at the gap instead of bridging it.
+	measure 'Avg Starch After Gap' = IF ( MIN ( dim_date[date] ) >= DATE ( 2017, 3, 29 ), [Avg Starch Flow] )
+		formatString: 0
+		displayFolder: Reagents
+		lineageTag: 7a2202db-0a1d-418d-9adb-44c8418342f4
+
+	/// Daily amina flow up to the start of the March data gap (no data 2017-03-16 06:00 to 2017-03-29 11:00). Two series so the line breaks at the gap instead of bridging it.
+	measure 'Avg Amina Before Gap' = IF ( MAX ( dim_date[date] ) <= DATE ( 2017, 3, 16 ), [Avg Amina Flow] )
+		formatString: 0
+		displayFolder: Reagents
+		lineageTag: 5ef8b4f2-9d8a-467d-8ed2-9351dd0a4045
+
+	/// Daily amina flow from the end of the March data gap. Two series so the line breaks at the gap instead of bridging it.
+	measure 'Avg Amina After Gap' = IF ( MIN ( dim_date[date] ) >= DATE ( 2017, 3, 29 ), [Avg Amina Flow] )
+		formatString: 0
+		displayFolder: Reagents
+		lineageTag: 2484811a-ca4e-4a32-a2c9-3b1c4cbb8964
 
 	column datetime
 		dataType: dateTime
