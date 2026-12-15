@@ -27,6 +27,8 @@ Python cleans 737,453 raw sensor rows into an hourly star schema, and Power BI b
 
 ![Drivers page](images/drivers.png)
 
+No Power BI Desktop? See both pages in the [PDF export](powerbi/MiningPlantDashboard.pdf).
+
 | Page | Contents |
 | ---- | -------- |
 | Quality Overview | KPI cards (avg silica, % off-spec hours, avg iron), daily silica line with the 3.0% limit, date and month slicers |
