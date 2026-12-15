@@ -1,0 +1,307 @@
+table fact_hourly
+	lineageTag: 341c37aa-94ce-45f0-841c-89483106ceb8
+
+	/// Average % silica in the concentrate. One row is one hour, so every hour has the same weight.
+	measure 'Avg Silica Concentrate' = AVERAGE ( fact_hourly[pct_silica_concentrate] )
+		formatString: 0.00
+		displayFolder: Quality
+		lineageTag: 46f6c3ed-8c9c-4d15-b821-9ef72d78c527
+
+	/// Average % iron in the concentrate.
+	measure 'Avg Iron Concentrate' = AVERAGE ( fact_hourly[pct_iron_concentrate] )
+		formatString: 0.00
+		displayFolder: Quality
+		lineageTag: fc85a322-d500-4116-8759-06ab6f7d59d5
+
+	/// Hours with mean silica above the 3.0% limit. is_off_spec is 0 or 1.
+	measure 'Off-spec Hours' = SUM ( fact_hourly[is_off_spec] )
+		formatString: #,0
+		displayFolder: Quality
+		lineageTag: b8d33767-d70b-4f46-9b5e-ef94306f23fd
+
+	/// Share of hours that are off-spec. Blank instead of an error when no hours are in the filter.
+	measure '% Off-spec Hours' = DIVIDE ( [Off-spec Hours], COUNTROWS ( fact_hourly ) )
+		formatString: 0.0%
+		displayFolder: Quality
+		lineageTag: 335f6bfe-5156-45bf-90da-e1a59615bf04
+
+	/// Off-spec limit for the chart line. Must match SILICA_OFF_SPEC_LIMIT in src/config.py.
+	measure 'Silica Limit' = 3.0
+		formatString: 0.00
+		displayFolder: Quality
+		lineageTag: 6c7292d5-34b6-491f-b7d1-d53fa8a23a83
+
+	/// Average starch flow (depressant reagent).
+	measure 'Avg Starch Flow' = AVERAGE ( fact_hourly[starch_flow] )
+		formatString: #,0
+		displayFolder: Reagents
+		lineageTag: 8575be54-607b-485b-8bfc-ee18faea0c48
+
+	/// Average amina flow (collector reagent).
+	measure 'Avg Amina Flow' = AVERAGE ( fact_hourly[amina_flow] )
+		formatString: #,0
+		displayFolder: Reagents
+		lineageTag: ff3b8be2-de71-4407-b2bc-ce1d4f6db793
+
+	/// Rank of a day by off-spec hours within the selected dates, ties broken by average silica. Blank on days without data.
+	measure 'Off-spec Day Rank' =
+			VAR DayScore = [Off-spec Hours] * 100 + [Avg Silica Concentrate]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( [Avg Silica Concentrate] ),
+			        RANKX (
+			            FILTER ( ALLSELECTED ( dim_date[date] ), NOT ISBLANK ( [Avg Silica Concentrate] ) ),
+			            [Off-spec Hours] * 100 + [Avg Silica Concentrate],
+			            DayScore,
+			            DESC,
+			            Skip
+			        )
+			    )
+		formatString: 0
+		displayFolder: Ranking
+		lineageTag: 67c180c1-a91d-4a82-9bcd-6e4eb8a41822
+
+	measure 'Avg Silica Before Gap' = IF ( MAX ( dim_date[date] ) <= DATE ( 2017, 3, 16 ), [Avg Silica Concentrate] )
+		formatString: 0.00
+		lineageTag: dfaa74c2-8690-4c26-afa8-fe14d81d9b3b
+
+	measure 'Avg Silica After Gap' = IF ( MIN ( dim_date[date] ) >= DATE ( 2017, 3, 29 ), [Avg Silica Concentrate] )
+		formatString: 0.00
+		lineageTag: 78cad316-b50c-4c02-8e1f-75d447ec9890
+
+	column datetime
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: df50475d-d96b-4b0d-a6ed-33cbd9843e3e
+		summarizeBy: none
+		sourceColumn: datetime
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8becfb37-63b6-43da-92ae-f0c6bccbfe86
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c03527f-7aed-4742-8ef8-92c7b10fc092
+		summarizeBy: none
+		sourceColumn: hour
+
+	column pct_iron_feed
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1ca4fa5b-b371-4f32-abd4-a55a2708d73a
+		summarizeBy: average
+		sourceColumn: pct_iron_feed
+
+	column pct_silica_feed
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bcd6da2b-c349-4e46-88a1-def37fbe0cde
+		summarizeBy: average
+		sourceColumn: pct_silica_feed
+
+	column starch_flow
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8b27e8c4-9fbd-4f11-a65a-ae8a62e416bd
+		summarizeBy: average
+		sourceColumn: starch_flow
+
+	column amina_flow
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 87fe39ee-5bb1-448b-a3fb-51504a113513
+		summarizeBy: average
+		sourceColumn: amina_flow
+
+	column ore_pulp_flow
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c4406628-15b0-4f26-8343-a33169db3fd1
+		summarizeBy: average
+		sourceColumn: ore_pulp_flow
+
+	column ore_pulp_ph
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2290ac5d-711f-415b-a422-a7804fbbbd4d
+		summarizeBy: average
+		sourceColumn: ore_pulp_ph
+
+	column ore_pulp_density
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5121adf4-14b7-4c65-aad3-371f17a22895
+		summarizeBy: average
+		sourceColumn: ore_pulp_density
+
+	column flotation_column_01_air_flow
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c97e1a2c-7384-49e3-9c78-1d0d8962a224
+		summarizeBy: average
+		sourceColumn: flotation_column_01_air_flow
+
+	column flotation_column_02_air_flow
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5f92860b-365f-433f-b360-034ff4389ad7
+		summarizeBy: average
+		sourceColumn: flotation_column_02_air_flow
+
+	column flotation_column_03_air_flow
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ecc3d41d-177f-4e16-9654-986005cc3a1a
+		summarizeBy: average
+		sourceColumn: flotation_column_03_air_flow
+
+	column flotation_column_04_air_flow
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9df316bc-a654-43ae-8daf-971571676861
+		summarizeBy: average
+		sourceColumn: flotation_column_04_air_flow
+
+	column flotation_column_05_air_flow
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5583eadb-51cd-4ff2-b0d2-0170ee62f479
+		summarizeBy: average
+		sourceColumn: flotation_column_05_air_flow
+
+	column flotation_column_06_air_flow
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 64f28950-ab93-45ad-b667-2af0751051ae
+		summarizeBy: average
+		sourceColumn: flotation_column_06_air_flow
+
+	column flotation_column_07_air_flow
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 214aa6f2-ffc4-4b1c-9078-41dfdfdaedc8
+		summarizeBy: average
+		sourceColumn: flotation_column_07_air_flow
+
+	column flotation_column_01_level
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 918c2fb5-a06f-4709-b889-bd0cdf99ea37
+		summarizeBy: average
+		sourceColumn: flotation_column_01_level
+
+	column flotation_column_02_level
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 97e4f256-e40b-4991-bfc7-4c5bb7377594
+		summarizeBy: average
+		sourceColumn: flotation_column_02_level
+
+	column flotation_column_03_level
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7828237c-ea97-44b2-913c-194c14d6f864
+		summarizeBy: average
+		sourceColumn: flotation_column_03_level
+
+	column flotation_column_04_level
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 56b34398-dbac-4fa9-853a-fdc84498ce11
+		summarizeBy: average
+		sourceColumn: flotation_column_04_level
+
+	column flotation_column_05_level
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0732c1dc-42dd-41cf-ac50-b03b17b1bebc
+		summarizeBy: average
+		sourceColumn: flotation_column_05_level
+
+	column flotation_column_06_level
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 33225cbd-1763-43bb-9efa-de1de527a460
+		summarizeBy: average
+		sourceColumn: flotation_column_06_level
+
+	column flotation_column_07_level
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5b71016a-e69e-4dff-876d-74d91511a186
+		summarizeBy: average
+		sourceColumn: flotation_column_07_level
+
+	column pct_iron_concentrate
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3eef2fb2-3add-4138-ac12-65c7cad05e80
+		summarizeBy: average
+		sourceColumn: pct_iron_concentrate
+
+	column pct_silica_concentrate
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 543feb83-5f53-4b07-b165-9f15ab47e208
+		summarizeBy: average
+		sourceColumn: pct_silica_concentrate
+
+	column is_off_spec
+		dataType: int64
+		formatString: 0
+		lineageTag: 13ab8ec9-cbb6-45f8-beeb-af7db5642310
+		summarizeBy: sum
+		sourceColumn: is_off_spec
+
+	partition fact_hourly = m
+		mode: import
+		source =
+				let
+						Folder = if Text.EndsWith(DataFolder, "\") then DataFolder else DataFolder & "\",
+						Source = Csv.Document(File.Contents(Folder & "fact_hourly.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+						#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+						// keep only the expected columns, fail loudly if one is missing
+						#"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"datetime", "date_key", "hour", "pct_iron_feed", "pct_silica_feed", "starch_flow", "amina_flow", "ore_pulp_flow", "ore_pulp_ph", "ore_pulp_density", "flotation_column_01_air_flow", "flotation_column_02_air_flow", "flotation_column_03_air_flow", "flotation_column_04_air_flow", "flotation_column_05_air_flow", "flotation_column_06_air_flow", "flotation_column_07_air_flow", "flotation_column_01_level", "flotation_column_02_level", "flotation_column_03_level", "flotation_column_04_level", "flotation_column_05_level", "flotation_column_06_level", "flotation_column_07_level", "pct_iron_concentrate", "pct_silica_concentrate", "is_off_spec"}),
+						// en-US culture: the CSV uses a dot as decimal separator, whatever the Windows locale is
+						#"Changed Type" = Table.TransformColumnTypes(
+							#"Selected Columns",
+							{
+								{"datetime", type datetime},
+								{"date_key", Int64.Type},
+								{"hour", Int64.Type},
+								{"pct_iron_feed", type number},
+								{"pct_silica_feed", type number},
+								{"starch_flow", type number},
+								{"amina_flow", type number},
+								{"ore_pulp_flow", type number},
+								{"ore_pulp_ph", type number},
+								{"ore_pulp_density", type number},
+								{"flotation_column_01_air_flow", type number},
+								{"flotation_column_02_air_flow", type number},
+								{"flotation_column_03_air_flow", type number},
+								{"flotation_column_04_air_flow", type number},
+								{"flotation_column_05_air_flow", type number},
+								{"flotation_column_06_air_flow", type number},
+								{"flotation_column_07_air_flow", type number},
+								{"flotation_column_01_level", type number},
+								{"flotation_column_02_level", type number},
+								{"flotation_column_03_level", type number},
+								{"flotation_column_04_level", type number},
+								{"flotation_column_05_level", type number},
+								{"flotation_column_06_level", type number},
+								{"flotation_column_07_level", type number},
+								{"pct_iron_concentrate", type number},
+								{"pct_silica_concentrate", type number},
+								{"is_off_spec", Int64.Type}
+							},
+							"en-US"
+						)
+					in
+						#"Changed Type"
+

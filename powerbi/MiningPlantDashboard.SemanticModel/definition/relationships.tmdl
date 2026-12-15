@@ -1,0 +1,4 @@
+relationship fact_hourly_date_key_to_dim_date
+	fromColumn: fact_hourly.date_key
+	toColumn: dim_date.date_key
+

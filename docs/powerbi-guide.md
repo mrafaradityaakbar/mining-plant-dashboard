@@ -2,6 +2,8 @@
 
 Step-by-step guide to build the dashboard from the two CSVs the pipeline produces. The result has two pages: "Quality Overview" and "Drivers".
 
+The finished report is already in `powerbi/MiningPlantDashboard.pbip` (see "Open the report" in the README). This guide rebuilds it from an empty report.
+
 ## 0. Prepare the data
 
 Run the pipeline from the repository folder (PowerShell):
@@ -145,14 +147,13 @@ The r values in the titles come from the notebook, not from Power BI. Update the
 2. Sort by `Off-spec Hours`, largest first (click the column header).
 3. Limit to 10 days: in the **Filters pane**, open the `date` filter for this visual, Filter type **Top N**, Show items **Top 10**, By value `Off-spec Hours`, then **Apply filter**.
 
-## 7. Save, export to PDF, screenshots
+## 7. Save and screenshots
 
-1. **File > Save as** to `powerbi/mining-plant-dashboard.pbix`.
-2. **File > Export > Export to PDF**, save as `powerbi/mining-plant-dashboard.pdf`.
-3. Take a screenshot of each page with **Win + Shift + S** (canvas area only) and save them as:
+1. **File > Save as**, choose **Power BI project files (*.pbip)**, and save to `powerbi/MiningPlantDashboard.pbip`.
+2. Take a screenshot of each page with **Win + Shift + S** (canvas area only) and save them as:
    - `images/quality_overview.png`
    - `images/drivers.png`
 
    The README loads the screenshots from these file names.
 
-Note: the `.pbix` file stores the imported data inside it (hourly data, not the raw file).
+Note: a `.pbip` project keeps the imported data only in `.pbi/cache.abf`, which `powerbi/.gitignore` excludes, so no data reaches the repository. Saving also writes your local `DataFolder` path into `expressions.tmdl`: check that file before committing.

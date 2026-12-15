@@ -1,0 +1,6 @@
+/// Folder that holds fact_hourly.csv and dim_date.csv (the pipeline output, data\processed).
+expression DataFolder = "C:\path\to\mining-plant-dashboard\data\processed\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 73032b07-3e86-41b5-9bb6-b1b158a5fd2c
+
+	annotation PBI_ResultType = Text
+

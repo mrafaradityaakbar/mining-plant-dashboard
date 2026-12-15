@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "MiningPlantDashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "10a85056-2992-44e5-a105-50aae4827cc5"
+  }
+}

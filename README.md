@@ -23,12 +23,24 @@ Python cleans 737,453 raw sensor rows into an hourly star schema, and Power BI b
 
 ## Dashboard
 
-Screenshots will be added once the dashboard is assembled (`images/quality_overview.png`, `images/drivers.png`). The step-by-step build guide is in [docs/powerbi-guide.md](docs/powerbi-guide.md).
+![Quality Overview page](images/quality_overview.png)
+
+![Drivers page](images/drivers.png)
 
 | Page | Contents |
 | ---- | -------- |
 | Quality Overview | KPI cards (avg silica, % off-spec hours, avg iron), daily silica line with the 3.0% limit, date and month slicers |
 | Drivers | Scatter plots of silica against the 4 chosen process factors, daily reagent flows (starch and amina), top 10 days by off-spec hours |
+
+### Open the report
+
+The report is saved as a Power BI project (`.pbip`): the model and visuals are plain text files, and no data is stored in the repository.
+
+1. Run the pipeline to create `data/processed/fact_hourly.csv` and `data/processed/dim_date.csv` (see [docs/powerbi-guide.md](docs/powerbi-guide.md), step 0).
+2. Open `powerbi/MiningPlantDashboard.pbip` in Power BI Desktop.
+3. **Transform data > Edit parameters**, set `DataFolder` to the full path of your `data\processed\` folder, then **Refresh**.
+
+To build the same report from scratch instead, follow [docs/powerbi-guide.md](docs/powerbi-guide.md).
 
 ## Dataset
 
@@ -90,7 +102,7 @@ docs/
   decisions.md   every important choice, alternatives and reasons
   issues-log.md  issues found while building, cause, fix and lesson
   powerbi-guide.md
-powerbi/         .pbix and PDF export
+powerbi/         Power BI project (.pbip): semantic model in TMDL, report in PBIR
 images/          dashboard screenshots
 ```
 
